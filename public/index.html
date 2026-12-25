@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Buses de Gijón en directo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23169cd8'/%3E%3Cpath d='M5 9l3-3 3 3' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/leaflet.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="map" aria-label="Mapa de autobuses"></main>
+  <aside id="panel" aria-label="Líneas y recorridos">
+    <button id="grab" type="button" aria-label="Ampliar el panel"></button>
+    <header>
+      <h1>Buses de Gijón</h1>
+      <p id="status" data-state="loading"><span id="status-text">Buscando los buses…</span></p>
+    </header>
+    <form id="login" method="post" hidden>
+      <h2>Entra con tu cuenta de EMTUSA</h2>
+      <p>Es la misma de la app oficial. Si no tienes, créala allí.</p>
+      <label for="username">Usuario</label>
+      <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label for="password">Contraseña</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <label class="check"><input name="remember" type="checkbox" checked> Recordarme en este dispositivo</label>
+      <p id="login-error" role="alert"></p>
+      <button type="submit">Entrar</button>
+      <p class="fine">Web no oficial, ajena a EMTUSA. Tu contraseña se envía solo a EMTUSA: no pasa por otro servidor ni se guarda.</p>
+    </form>
+    <nav id="tools" hidden>
+      <button id="back" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4.5 6.5 10l5.5 5.5"/></svg><span>Todas las líneas</span></button>
+      <button id="add" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11"/></svg><span>Comparar</span></button>
+    </nav>
+    <div id="search" role="search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 13.5 17 17M15 9A6 6 0 1 1 3 9a6 6 0 0 1 12 0Z"/></svg>
+      <input id="query" type="search" placeholder="Busca una línea o una parada" aria-label="Busca una línea o una parada" autocomplete="off" spellcheck="false">
+    </div>
+    <div id="lines"></div>
+    <div id="detail" hidden></div>
+    <div id="stop" hidden></div>
+    <p id="notice" role="status" hidden></p>
+  </aside>
+  <script src="/leaflet.js"></script>
+  <script src="/maplibre.js"></script>
+  <script src="/leaflet-maplibre.js"></script>
+  <script src="/geometry.js"></script>
+  <script src="/basemap.js"></script>
+  <script src="/app.js"></script>
+  <script src="/sheet.js"></script>
+  <script src="/stops.js"></script>
+  <script type="module" src="/data/index.js"></script>
+</body>
+</html>
